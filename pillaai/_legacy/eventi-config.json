@@ -1,0 +1,56 @@
+{
+  "eventiPassati": [
+    {
+      "id": "tutta-altra-musica-2024",
+      "data": "2024-08-19",
+      "dataFormatted": "19 Agosto 2024",
+      "titolo": "Tutta un'Altra Musica",
+      "sottotitolo": "Concerto itinerante nel centro storico",
+      "immagine": "img/eventi/evento1.jpg",
+      "logo": "img/logo2.png",
+      "logoAlt": "Logo Tutta un'Altra Musica",
+      "descrizione": [
+        "Un percorso emozionale tra le vie di Oria, guidato dalle note e dal silenzio. I musicisti, posizionati su balconi storici e scorci suggestivi, hanno trasformato la città in un palcoscenico a cielo aperto, spingendo i visitatori ad alzare lo sguardo, ascoltare e meravigliarsi.",
+        "Un'esperienza intima per riscoprire il fascino nascosto dei vicoli, accompagnati solo dalla musica e dalla luce."
+      ],
+      "stato": "completato"
+    }
+  ],
+  "eventiProssimi": [
+    {
+      "id": "botteghe-aperte-2025",
+      "data": "2025-06-01",
+      "dataFormatted": "Giugno 2025",
+      "titolo": "Botteghe Aperte – Oria Pop Up Shops",
+      "sottotitolo": "Rigenerazione urbana e creatività diffusa",
+      "immagine": "img/botteghe.jpeg?v=2",
+      "descrizione": [
+        "Artigiani e commercianti daranno nuova vita ai locali sfitti con temporary shops, installazioni, allestimenti e piccole magie quotidiane. Un progetto di rigenerazione urbana e sociale firmato PILLAAI.",
+        "Il progetto include la cura del verde, la valorizzazione di Via Roma e zone limitrofe, eventi musicali e degustazioni. Un'azione corale per restituire bellezza a uno dei luoghi più amati e dimenticati di Oria."
+      ],
+      "stato": "in_programma",
+      "callToAction": {
+        "testo": "🛠️ Sei un artigiano? Hai un locale sfitto nel centro storico?",
+        "sottotesto": "PILLAAI ti invita a partecipare a Botteghe Aperte – Oria Pop Up Shops, il progetto di rigenerazione urbana e creatività diffusa per l'estate 2025.",
+        "link": "mailto:info@pillaai.it",
+        "buttonText": "Scrivici ora"
+      }
+    }
+  ],
+  "impostazioni": {
+    "maxEventiPassatiVisualizzati": 10,
+    "autoplayCarousel": false,
+    "intervalloCarousel": 5000,
+    "animazioniAbilitate": true
+  },
+  "testi": {
+    "sezioneEventiPassati": {
+      "titolo": "Eventi Passati",
+      "sottotitolo": "Pillai"
+    },
+    "sezioneProssimoEvento": {
+      "titolo": "Prossimo Evento",
+      "sottotitolo": "Riqualificazione urbana"
+    }
+  }
+}

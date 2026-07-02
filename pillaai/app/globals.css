@@ -1,0 +1,232 @@
+/* ============================================================
+   PILLAAI Design System — global stylesheet
+   Brand tokens (colour, typography, spacing, effects) + base
+   styles. Ported 1:1 from the PILLAAI Design System project.
+   ============================================================ */
+
+/* ---- Webfonts ----------------------------------------------
+   Brand specifies Railla Sore (display) + Mesveda Slab (reading);
+   neither is freely licensed, so the closest free substitutes are
+   loaded from Google Fonts (see README):
+     Railla Sore  -> Zilla Slab
+     Mesveda Slab -> Bitter
+   Caveat reproduces the brush voice of the logotype.
+   ------------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&display=swap');
+
+:root {
+  /* ---- Brand primaries ---- */
+  --red: #fb333d;          /* Pillaai Red — signature, sunburst mark, energy */
+  --blue: #004fc0;         /* Pillaai Blue — wordmark, trust, structure */
+
+  /* ---- Accent palette ---- */
+  --plum: #5c113c;         /* deep wine — headlines on light, gravitas */
+  --orange: #f28743;       /* warm orange */
+  --lime: #c6e28b;         /* soft yellow-green */
+  --yellow: #e8e139;       /* bright chartreuse */
+  --pink: #f891d8;         /* playful pink */
+  --sky: #6bafd2;          /* calm sky blue */
+
+  /* ---- Neutrals ---- */
+  --ink: #131200;          /* near-black olive — primary text */
+  --cream: #f8ecdc;        /* warm paper — alternate surface */
+  --white: #ffffff;
+
+  --gray-900: #1c1b16;
+  --gray-700: #46453d;
+  --gray-500: #76746a;
+  --gray-300: #c9c7bd;
+  --gray-200: #e4e2d8;
+  --gray-100: #f1efe7;
+
+  /* ---- Tint / shade steps for primaries (derived) ---- */
+  --red-700: #c81f2c;
+  --red-100: #ffe1e3;
+  --blue-700: #003a90;
+  --blue-100: #d9e6fa;
+
+  /* ---- Semantic surfaces ---- */
+  --surface-page: #ffffff;
+  --surface-cream: #f8ecdc;
+  --surface-ink: #131200;
+  --surface-card: #ffffff;
+  --surface-muted: #f1efe7;
+
+  /* ---- Semantic text ---- */
+  --text-strong: #131200;
+  --text-body: #2c2b22;
+  --text-muted: #76746a;
+  --text-on-dark: #f8ecdc;
+  --text-heading: #5c113c;
+  --text-eyebrow: #fb333d;
+
+  /* ---- Semantic accents ---- */
+  --accent-primary: #fb333d;
+  --accent-secondary: #004fc0;
+  --link: #004fc0;
+  --link-hover: #003a90;
+  --focus-ring: #004fc0;
+
+  /* ---- Borders / lines ---- */
+  --border-subtle: #e4e2d8;
+  --border-strong: #131200;
+  --divider: #e4e2d8;
+
+  /* ---- Families ---- */
+  --font-display: 'Zilla Slab', 'Bitter', Georgia, serif;
+  --font-body: 'Bitter', Georgia, 'Times New Roman', serif;
+  --font-script: 'Caveat', 'Segoe Script', cursive;
+  --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+
+  /* ---- Weights ---- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Type scale (1.250 major-third, 16px base) ---- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-4xl: 4rem;
+  --text-5xl: 5.5rem;
+
+  /* ---- Line heights ---- */
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* ---- Letter spacing ---- */
+  --tracking-eyebrow: 0.18em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+
+  /* ---- Spacing (8px rhythm) ---- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ---- Section rhythm ---- */
+  --section-y: 7.5rem;        /* 120 */
+  --section-y-sm: 5.9375rem;  /* 95 */
+
+  /* ---- Container ---- */
+  --container-max: 1140px;
+  --container-pad: 1.5rem;
+  --content-measure: 64ch;
+
+  /* ---- Corner radii ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows (warm-grey, soft, low spread) ---- */
+  --shadow-xs: 0 1px 2px rgba(19, 18, 0, 0.06);
+  --shadow-sm: 0 2px 8px rgba(19, 18, 0, 0.08);
+  --shadow-md: 0 10px 30px rgba(19, 18, 0, 0.10);
+  --shadow-lg: 0 22px 60px rgba(19, 18, 0, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(0, 79, 192, 0.35);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 600ms;
+
+  /* ---- Protection overlay for text over photography ---- */
+  --photo-scrim: linear-gradient(to top, rgba(19,18,0,0.72) 0%, rgba(19,18,0,0.15) 55%, rgba(19,18,0,0) 100%);
+}
+
+/* ---- Base ---- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-body);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+
+::selection { background: var(--red); color: #fff; }
+
+/* ---- Brand sunburst halo (modern aurora behind the hero mark) ---- */
+@keyframes paHalo {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+.pa-halo { animation: paHalo 9s var(--ease-in-out) infinite; }
+
+/* ---- Slow drift for decorative accent blobs ---- */
+@keyframes paDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(18px, -22px); }
+}
+.pa-drift { animation: paDrift 14s var(--ease-in-out) infinite; }
+
+/* ---- Gallery cell: caption + zoom on hover ---- */
+.pa-gallery-cell { position: relative; transition: transform var(--dur-base) var(--ease-out); }
+.pa-gallery-cell::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: var(--photo-scrim); opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.pa-gallery-cell:hover { transform: translateY(-4px); }
+.pa-gallery-cell:hover::after { opacity: 0.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pa-bounce, .pa-halo, .pa-drift { animation: none !important; }
+}
+
+/* ---- Event card (Eventi 2026 calendar) ---- */
+.pa-event-card {
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.pa-event-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+/* ---- Nav underline ---- */
+.pa-navlink::after {
+  content: ''; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0;
+  background: var(--red); transition: width var(--dur-base) var(--ease-out);
+}
+.pa-navlink:hover::after { width: 100%; }
+
+/* ---- Hero chevron bounce ---- */
+@keyframes paBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.pa-bounce { animation: paBounce 1.8s var(--ease-in-out) infinite; display: inline-block; }
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .pa-desktop-nav { display: none !important; }
+  .pa-burger { display: flex !important; }
+  .pa-about-grid, .pa-contact-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .pa-about-inset { position: static !important; width: 60% !important; margin: -40px 0 0 auto !important; display: block; }
+  .pa-event-side { width: 100% !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; text-align: left !important; }
+  .pa-footer-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .pa-partner-grid { grid-template-columns: 1fr !important; }
+  .pa-gallery-grid { grid-template-columns: repeat(2, 1fr) !important; grid-auto-rows: 130px !important; }
+  .pa-gallery-cell { grid-column: span 1 !important; grid-row: span 1 !important; }
+  .pa-gallery-cell:first-child { grid-column: span 2 !important; }
+}

@@ -1,0 +1,112 @@
+/*============================================================================================*/
+/* Your custom styles below */
+/*============================================================================================*/
+
+/* Mobile menu improvements */
+@media (max-width: 991.98px) {
+    /* Hamburger button improvements */
+    .hamburger_2 {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+        transition: all 0.3s ease;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger_2:focus {
+        outline: 2px solid #007bff;
+        outline-offset: 2px;
+    }
+
+    /* Menu panel improvements */
+    .main-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .main-menu.show {
+        transform: translateX(0);
+    }
+
+    /* Navigation links touch improvements */
+    #mainNav ul li a {
+        padding: 15px 20px;
+        font-size: 16px;
+        display: block;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        transition: all 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #mainNav ul li a:hover,
+    #mainNav ul li a:focus {
+        background-color: rgba(255,255,255,0.1);
+        transform: translateX(5px);
+    }
+
+    /* Close button improvements */
+    .closebt {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        padding: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .closebt:focus {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+    }
+
+    .closebt:hover {
+        transform: rotate(90deg);
+        opacity: 0.8;
+    }
+}
+
+/* Smooth scrolling improvements */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus improvements for better accessibility */
+a:focus,
+button:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Skip link for screen readers */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100000;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
