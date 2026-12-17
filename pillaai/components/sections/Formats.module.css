@@ -68,6 +68,7 @@
 .sotto + .text { margin-top: var(--s-5); }
 
 .logo { width: 170px; height: auto; margin-top: var(--s-5); }
+.logoVerticale { width: 116px; }
 
 .adi {
   display: inline-flex;

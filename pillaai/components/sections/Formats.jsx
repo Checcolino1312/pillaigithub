@@ -32,6 +32,7 @@ const FORMATI = [
     nome: 'Feste di strada',
     sotto: 'Tavolate, DJ set, auto d’epoca',
     foto: PHOTOS.festa,
+    logo: { src: '/img/logo-ahpero.png', w: 360, h: 537, alt: 'Logo di Ahperò, il grande aperitivo', verticale: true },
     testo: [
       'Una tavolata lunga quanto un vicolo, Via Roma che balla fino a tardi, le auto d’epoca sulla Scalinata Astore. Occasioni semplici per ritrovarsi fuori casa, tra vicini e con chi arriva da fuori.',
       'Ahperò è il grande aperitivo in strada di Botteghe Aperte: una sera d’agosto in Via Roma, con i DJ set. Nel 2026 è arrivato alla seconda edizione.',
@@ -81,7 +82,7 @@ export function Formats() {
                   ))}
 
                   {f.logo && (
-                    <Image src={f.logo.src} alt={f.logo.alt} width={f.logo.w} height={f.logo.h} className={styles.logo} sizes="180px" />
+                    <Image src={f.logo.src} alt={f.logo.alt} width={f.logo.w} height={f.logo.h} className={f.logo.verticale ? `${styles.logo} ${styles.logoVerticale}` : styles.logo} sizes="180px" />
                   )}
 
                   {f.adi && (
