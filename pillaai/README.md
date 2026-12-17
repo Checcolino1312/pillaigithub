@@ -1,15 +1,15 @@
-# PILLAAI — *energia creAttiva*
+# Pillaai, energia creAttiva
 
-Sito ufficiale di **PILLAAI**, progetto culturale e di rigenerazione urbana per il
-centro storico di **Oria** (Puglia). Migrato da un sito statico HTML/Bootstrap a
-**Next.js**, implementando il **PILLAAI Design System**.
+Sito di **Pillaai ETS**, l'associazione che riporta gente, musica e botteghe nel centro storico
+di **Oria** (BR): Botteghe Aperte in Via Roma, concerti nel Quartiere Ebraico e nelle corti,
+feste nei vicoli. Identità visiva: Oraspot creative factory.
 
 ## Stack
 
-- **Next.js 14** (App Router) + **React 18**
-- Stili: CSS variables (design tokens) + inline styles dei componenti — nessun framework CSS
-- Icone: [Bootstrap Icons](https://icons.getbootstrap.com/) via CDN
-- Font: Zilla Slab (display), Bitter (testo), Caveat (accento brush) via Google Fonts
+- **Next.js 14** (App Router) + **React 18**, nessuna altra dipendenza
+- Stili: token in `app/globals.css` + **CSS Modules** per sezione
+- Font: **Fraunces** (titoli) e **Instrument Sans** (testo) via `next/font`, ospitati dal sito
+- Icone: SVG in linea (`components/ui/Icon.jsx`)
 
 ## Sviluppo
 
@@ -20,36 +20,53 @@ npm run build    # build di produzione
 npm run start    # serve la build
 ```
 
+## Dove si cambiano i contenuti
+
+| Cosa | File |
+|---|---|
+| Eventi (prossimi e archivio) | `lib/eventi.js` |
+| Email, Instagram, Facebook, partner, foto e didascalie | `lib/site.js` |
+| Testi delle sezioni | `components/sections/*.jsx` |
+
+**Eventi.** Si aggiunge un oggetto all'array `EVENTI` in `lib/eventi.js`. La pagina decide da sola
+cosa mostrare: gli eventi da oggi in poi vanno in "Prossimi appuntamenti"; se non ce ne sono
+compare "La stagione 2027 è in preparazione". Gli eventi 2026 restano come archivio.
+
+**Social.** In `lib/site.js` ci sono i profili Instagram (@pillaai_ets) e Facebook. Se un campo è `null`,
+il suo link non compare.
+
+## Feed Instagram (Behold.so)
+
+Gli ultimi post Instagram arrivano da [Behold.so](https://behold.so), lo stesso sistema dei siti
+Ruggieri e Marianna Interiors.
+
+1. Su behold.so collegare il profilo Instagram di Pillaai e creare un feed di tipo **JSON**.
+2. Copiare l'ID del feed.
+3. In locale: copiare `.env.local.example` in `.env.local` e scrivere `BEHOLD_FEED_ID=<id>`.
+   Sull'hosting: aggiungere la stessa variabile d'ambiente.
+4. Handle e URL dei profili sono in `lib/site.js` (`SITE.instagram`, `SITE.facebook`).
+
+La sezione mostra fino a 6 post (prima i reel) e si aggiorna al massimo una volta l'ora.
+Senza feed mostra solo il link al profilo; senza profilo non compare.
+
+## Modulo "Partecipa"
+
+Il modulo non ha un server: all'invio apre il programma di posta del visitatore con un messaggio
+già compilato per `info@pillaai.it`. Per un invio diretto servirà un endpoint
+(es. `app/api/contact/route.js`) o un servizio esterno.
+
 ## Struttura
 
 ```
 app/
-  layout.js          # <html>, metadata SEO, link Bootstrap Icons
-  page.js            # composizione homepage (gestisce scroll + smooth nav)
-  globals.css        # design tokens (colori, tipografia, spaziatura, effetti) + base
+  layout.js        # font, metadata, JSON-LD
+  page.js          # composizione della pagina (componente server)
+  globals.css      # token: colori del logo, tipografia, spazi, movimento
 components/
-  ui/                # primitive del design system
-    Button, Badge, Tag, Input, Card, SectionHeading, EventCard
-  sections/          # sezioni della pagina
-    Header, Hero, About, Events (PastEvents + NextEvent), Gallery, ContactCTA, Footer
-public/
-  img/               # fotografie e logo del brand
-  assets/logos/      # lockup PILLAAI
-_legacy/             # vecchio sito statico HTML/Bootstrap (archiviato)
+  sections/        # Header, Hero, Manifesto, Formats, Stagione, Gallery, Instagram, Partecipa, Footer
+  ui/              # Button, Reveal, Icon, SunMark
+lib/               # eventi.js, site.js, instagram.js
+public/img/        # logo, foto (stagione-2026/ = foto Oraspot)
+_legacy/           # vecchio sito statico HTML/Bootstrap (archiviato)
+.tastemaker/       # memoria di design: palette, contrasti, decisioni
 ```
-
-## Design System
-
-Implementa il progetto **PILLAAI Design System** (claude.ai/design,
-id `5a157b6a-772a-4f30-bdac-6b1833bbc39d`): due primari (Pillaai Red `#fb333d`,
-Pillaai Blue `#004fc0`), palette festival, superfici bianco/cream/ink, type slab-serif.
-
-> **Nota font.** Le guideline indicano *Railla Sore* e *Mesveda Slab* (non liberi);
-> qui sono sostituiti da Zilla Slab e Bitter. Per usare gli originali, sostituire
-> l'`@import` in `app/globals.css` con regole `@font-face`.
-
-## Contatti / form
-
-Il form in `ContactCTA` mostra attualmente uno stato di conferma lato client
-(nessun invio reale). Per inviare email collegare un endpoint API
-(`app/api/contact/route.js`) o un servizio esterno.

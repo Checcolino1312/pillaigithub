@@ -1,0 +1,35 @@
+.sun { width: 100%; height: auto; overflow: visible; color: var(--lanterna); }
+
+.ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.dot { fill: currentColor; }
+
+/* Animazione: solo quando il sole sta dentro un <Reveal> (classe .reveal).
+   L'anello si traccia, poi i puntini si accendono in senso orario, una volta sola. */
+:global(.reveal) .ring {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 900ms var(--ease-out);
+}
+:global(.reveal) .dot {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0.4;
+  transition: opacity 260ms var(--ease-out), scale 260ms var(--ease-out);
+  transition-delay: calc(500ms + var(--i) * 28ms);
+}
+:global(.reveal.is-in) .ring { stroke-dashoffset: 0; }
+:global(.reveal.is-in) .dot { opacity: 1; scale: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.reveal) .ring { stroke-dashoffset: 0; }
+  :global(.reveal) .dot { opacity: 1; scale: 1; }
+}

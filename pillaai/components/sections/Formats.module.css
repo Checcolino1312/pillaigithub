@@ -1,0 +1,96 @@
+.section {
+  background: var(--carta);
+  padding-block: var(--section);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--s-6) clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: end;
+  padding-bottom: var(--s-7);
+  border-bottom: 1.5px solid var(--notte);
+}
+.title {
+  font-size: var(--step-4);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--notte);
+  text-wrap: balance;
+}
+.intro { color: var(--grigio); max-width: 30rem; }
+
+.list { display: flex; flex-direction: column; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  border-bottom: 1px solid var(--filo);
+}
+.row:last-child { border-bottom: 0; padding-bottom: 0; }
+.flip .media { order: 2; }
+
+.media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.body { padding-top: var(--s-2); }
+.num {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  font-style: italic;
+  color: var(--rosso);
+}
+.name {
+  margin-top: var(--s-2);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--notte);
+}
+.sotto {
+  margin-top: var(--s-2);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--grigio);
+}
+.text { margin-top: var(--s-4); max-width: 34rem; }
+.sotto + .text { margin-top: var(--s-5); }
+
+.logo { width: 170px; height: auto; margin-top: var(--s-5); }
+
+.past {
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--filo);
+}
+.pastLabel {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--rosso);
+}
+.past ul { margin-top: var(--s-2); }
+.past li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--s-3);
+  padding-block: var(--s-2);
+  font-size: var(--step--1);
+}
+.pastDate { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--notte); }
+.pastPlace { color: var(--grigio); }
+
+@media (max-width: 900px) {
+  .head, .row { grid-template-columns: 1fr; }
+  .flip .media { order: 0; }
+}

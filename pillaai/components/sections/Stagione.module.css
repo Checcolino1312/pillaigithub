@@ -1,0 +1,128 @@
+.section {
+  background: var(--pietra);
+  padding-block: var(--section);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+.title {
+  font-size: var(--step-5);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: var(--notte);
+}
+
+/* blocco "in preparazione": un manifesto blu notte */
+.next { margin-top: var(--s-7); min-height: 1px; }
+.prep {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-5) clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+  padding: clamp(2rem, 1.5rem + 3vw, 4rem);
+  background: var(--notte-900);
+  color: var(--carta);
+  border-radius: var(--radius);
+}
+.prepAnno {
+  font-size: clamp(4.5rem, 2.5rem + 9vw, 10rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--lanterna);
+}
+.prepTitle {
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.prepText { margin-top: var(--s-4); color: var(--nebbia); max-width: 36rem; }
+.prepActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-6);
+  margin-top: var(--s-6);
+}
+.prep :focus-visible { outline-color: var(--lanterna); }
+
+.archivio { margin-top: var(--section-tight); }
+.subTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-bottom: var(--s-4);
+  border-bottom: 1.5px solid var(--notte);
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--notte);
+}
+.count { font-size: var(--step--1); font-weight: 500; color: var(--grigio); }
+
+/* ---- Il programma stampato ---- */
+.riga {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--s-3) clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  align-items: baseline;
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--filo);
+}
+
+.data { display: flex; align-items: baseline; gap: var(--s-2); }
+.giorno {
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--rosso);
+}
+.mese {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--notte);
+}
+.settimana { font-weight: 500; color: var(--grigio); }
+
+.titolo {
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--inchiostro);
+}
+.sottotitolo { margin-top: var(--s-2); font-size: var(--step--1); color: var(--grigio); max-width: 34rem; }
+
+.info {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  font-size: var(--step--1);
+  color: var(--inchiostro);
+}
+.info dd { margin: 0; display: flex; align-items: center; gap: var(--s-2); }
+.info svg { flex: none; color: var(--rosso); }
+.formato { color: var(--grigio); font-style: italic; padding-left: calc(16px + var(--s-2)); }
+
+/* l'archivio è più sobrio dei prossimi appuntamenti */
+.programma:not(.prossimi) .giorno { color: var(--notte); }
+.prossimi .riga { padding-block: var(--s-6); }
+
+@media (max-width: 820px) {
+  .riga { grid-template-columns: 5rem minmax(0, 1fr); }
+  .info { grid-column: 2; }
+  .prep { grid-template-columns: 1fr; }
+}

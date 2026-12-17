@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-12-17",
+    "surface": "home (one-page)",
+    "macrostructure": "long-scroll-narrative",
+    "nav": "bar-solid-wordmark",
+    "hero": "fullbleed-photo-dictionary",
+    "footer": "big-wordmark-night",
+    "sections": ["hero", "silenzio", "sole", "formati", "stagione", "galleria", "instagram", "partecipa"],
+    "mood": "warm",
+    "palette": "logo-extracted #1d3f77/#c81147"
+  }
+]

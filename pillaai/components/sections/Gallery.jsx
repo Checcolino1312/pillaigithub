@@ -1,73 +1,124 @@
 'use client';
-import React from 'react';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
+import { Icon } from '@/components/ui/Icon';
+import { GALLERY } from '@/lib/site';
+import styles from './Gallery.module.css';
 
-const PHOTOS = [
-  '/img/gallery/1.jpg',
-  '/img/gallery/3.jpg',
-  '/img/gallery/4.jpg',
-  '/img/gallery/5.jpg',
-  '/img/eventi/evento1.jpg',
-];
+// Ampiezza di ogni foto su 12 colonne: righe da 12, ritmo irregolare.
+const SPAN = [7, 5, 4, 4, 4, 5, 7, 6, 6, 4, 4, 4, 7, 5];
 
 export function Gallery() {
-  const [active, setActive] = React.useState(null); // index or null
+  const dialogRef = useRef(null);
+  const [active, setActive] = useState(null);
+  const n = GALLERY.length;
 
-  const close = () => setActive(null);
-  const prev = (e) => { e.stopPropagation(); setActive(a => (a + PHOTOS.length - 1) % PHOTOS.length); };
-  const next = (e) => { e.stopPropagation(); setActive(a => (a + 1) % PHOTOS.length); };
+  const open = (i) => {
+    setActive(i);
+    dialogRef.current?.showModal();
+  };
+  const close = () => dialogRef.current?.close();
+  const go = useCallback((step) => setActive((a) => (a === null ? a : (a + step + n) % n)), [n]);
+
+  useEffect(() => {
+    const dlg = dialogRef.current;
+    if (!dlg) return;
+    const onClose = () => {
+      setActive(null);
+      document.body.style.overflow = '';
+    };
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    dlg.addEventListener('close', onClose);
+    dlg.addEventListener('keydown', onKey);
+    return () => {
+      dlg.removeEventListener('close', onClose);
+      dlg.removeEventListener('keydown', onKey);
+    };
+  }, [go]);
+
+  useEffect(() => {
+    if (active !== null) document.body.style.overflow = 'hidden';
+  }, [active]);
+
+  const photo = active !== null ? GALLERY[active] : null;
 
   return (
-    <section id="galleria" style={{ background: 'var(--ink)', padding: 'var(--section-y) 0' }}>
-      <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--container-pad)' }}>
-        <Reveal>
-          <SectionHeading align="center" eyebrow="Eventi passati" title="Galleria fotografica"
-            titleTone="white" eyebrowTone="orange"
-            lead="Un percorso emozionale tra le vie di Oria, guidato dalle note e dal silenzio." />
+    <section id="galleria" className={`${styles.section} on-night`} aria-labelledby="galleria-titolo">
+      <div className="wrap">
+        <Reveal className={styles.head}>
+          <h2 id="galleria-titolo" className={`serif ${styles.title}`}>
+            L&apos;estate 2026, da vicino.
+          </h2>
+          <p className={styles.intro}>
+            Botteghe, concerti e feste nei vicoli. Apri una foto per vederla a schermo intero.
+          </p>
         </Reveal>
-        <Reveal delay={80} className="pa-gallery-grid" style={{
-          display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gridAutoRows: '150px', gap: 14, marginTop: 44,
-        }}>
-          {PHOTOS.map((src, i) => (
-            <button key={src} onClick={() => setActive(i)}
-              className="pa-gallery-cell"
-              style={{
-                border: 'none', padding: 0, cursor: 'pointer', borderRadius: 'var(--radius-md)',
-                overflow: 'hidden', backgroundImage: `url(${src})`, backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                gridColumn: i === 0 ? 'span 3' : i === 1 ? 'span 3' : 'span 2',
-                gridRow: i === 0 ? 'span 2' : 'span 1',
-              }} />
+
+        <ul className={styles.grid}>
+          {GALLERY.map((g, i) => (
+            <li key={g.src} style={{ '--span': SPAN[i % SPAN.length] }}>
+              <button type="button" className={styles.cell} onClick={() => open(i)}>
+                <Image
+                  src={g.src}
+                  alt={g.alt}
+                  fill
+                  sizes={`(max-width: 700px) 100vw, ${Math.round((SPAN[i % SPAN.length] / 12) * 100)}vw`}
+                  className={styles.img}
+                />
+                <span className="sr-only">Apri la foto ingrandita</span>
+              </button>
+            </li>
           ))}
-        </Reveal>
+        </ul>
       </div>
 
-      {active !== null && (
-        <div onClick={close} style={{
-          position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(10,10,4,0.92)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24,
-        }}>
-          <button onClick={close} aria-label="Chiudi" style={{
-            position: 'absolute', top: 22, right: 26, background: 'none', border: 'none',
-            color: '#fff', fontSize: 30, cursor: 'pointer', lineHeight: 1,
-          }}><i className="bi bi-x-lg" /></button>
-          <button onClick={prev} aria-label="Precedente" style={navBtn('left')}><i className="bi bi-chevron-left" /></button>
-          <img src={PHOTOS[active]} alt="" style={{
-            maxWidth: '90vw', maxHeight: '84vh', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-lg)',
-          }} />
-          <button onClick={next} aria-label="Successivo" style={navBtn('right')}><i className="bi bi-chevron-right" /></button>
-        </div>
-      )}
+      <dialog
+        ref={dialogRef}
+        className={styles.lightbox}
+        aria-label="Foto ingrandita"
+        onClick={(e) => e.target === dialogRef.current && close()}
+      >
+        {photo && (
+          <figure className={styles.figure}>
+            <div className={styles.frame}>
+              <Image
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.w}
+                height={photo.h}
+                sizes="92vw"
+                loading="eager"
+                style={{ '--ratio': photo.w / photo.h }}
+                className={styles.big}
+              />
+            </div>
+            <figcaption className={styles.caption}>
+              <span>{photo.alt}</span>
+              <span className={styles.meta}>
+                {photo.credit ? `Foto di ${photo.credit} · ` : ''}
+                {active + 1} di {n}
+              </span>
+            </figcaption>
+          </figure>
+        )}
+        <button type="button" className={`${styles.ctrl} ${styles.close}`} onClick={close} autoFocus>
+          <Icon name="close" size={24} />
+          <span className="sr-only">Chiudi</span>
+        </button>
+        <button type="button" className={`${styles.ctrl} ${styles.prev}`} onClick={() => go(-1)}>
+          <Icon name="prev" size={26} />
+          <span className="sr-only">Foto precedente</span>
+        </button>
+        <button type="button" className={`${styles.ctrl} ${styles.next}`} onClick={() => go(1)}>
+          <Icon name="next" size={26} />
+          <span className="sr-only">Foto successiva</span>
+        </button>
+      </dialog>
     </section>
   );
-}
-
-function navBtn(side) {
-  return {
-    position: 'absolute', [side]: 18, top: '50%', transform: 'translateY(-50%)',
-    width: 52, height: 52, borderRadius: '50%', border: 'none',
-    background: 'rgba(255,255,255,0.14)', color: '#fff', fontSize: 22, cursor: 'pointer',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-  };
 }

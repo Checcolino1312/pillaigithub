@@ -1,50 +1,87 @@
-'use client';
-import React from 'react';
+import Image from 'next/image';
+import { Icon } from '@/components/ui/Icon';
+import { PARTNERS, SITE } from '@/lib/site';
+import styles from './Footer.module.css';
 
-const ftHead = { fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 13, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--cream)', margin: '0 0 16px' };
-const ftLink = { display: 'block', fontFamily: 'var(--font-body)', fontSize: 15, color: 'rgba(248,236,220,0.82)', textDecoration: 'none', padding: '6px 0' };
+const NAV = [
+  ['chi-siamo', 'Chi siamo'],
+  ['cosa-facciamo', 'Cosa facciamo'],
+  ['stagione', 'Stagione'],
+  ['galleria', 'Galleria'],
+  ['partecipa', 'Partecipa'],
+];
 
-export function Footer({ onNav }) {
+export function Footer() {
+  const social = [
+    SITE.instagram && { name: 'instagram', label: `Instagram @${SITE.instagram.handle}`, url: SITE.instagram.url },
+    SITE.facebook && { name: 'facebook', label: 'Facebook', url: SITE.facebook },
+  ].filter(Boolean);
+
   return (
-    <footer style={{ background: 'var(--ink)', color: 'var(--cream)', padding: '56px 0 40px' }}>
-      <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--container-pad)' }}>
-        <div className="pa-footer-grid" style={{
-          display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: 40, alignItems: 'start',
-          paddingBottom: 36, borderBottom: '1px solid rgba(248,236,220,0.18)',
-        }}>
-          <div>
-            <img src="/img/pill.png" alt="PILLAAI" style={{ width: 170, height: 'auto', marginBottom: 14 }} />
-            <p style={{ fontFamily: 'var(--font-script)', fontWeight: 700, color: 'var(--red)', fontSize: 26, margin: '0 0 10px', lineHeight: 1 }}>
-              energia creAttiva
-            </p>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: 14, lineHeight: 1.6, color: 'rgba(248,236,220,0.78)', maxWidth: 320, margin: 0 }}>
-              Un progetto culturale e di rigenerazione urbana per il centro storico di Oria.
-            </p>
+    <footer className={`${styles.footer} on-night`}>
+      <div className="wrap">
+        <div className={styles.top}>
+          <div className={styles.brand}>
+            <Image src="/img/pill.png" alt="Pillaai" width={2465} height={2124} sizes="220px" className={styles.logo} />
+            <p className={`serif ${styles.motto}`}>energia creAttiva</p>
           </div>
-          <div>
-            <h4 style={ftHead}>Esplora</h4>
-            {[['about','Chi siamo'],['eventi','Eventi 2026'],['galleria','Galleria'],['contatti','Contatti']].map(([id,l]) => (
-              <a key={id} href={'#'+id} onClick={(e)=>{e.preventDefault();onNav(id);}} style={ftLink}>{l}</a>
-            ))}
-          </div>
-          <div>
-            <h4 style={ftHead}>Contatti</h4>
-            <a href="mailto:info@pillaai.it" style={ftLink}><i className="bi bi-envelope" style={{marginRight:8}} />info@pillaai.it</a>
-            <span style={ftLink}><i className="bi bi-geo-alt" style={{marginRight:8}} />Oria (BR), Puglia</span>
-            <div style={{ display: 'flex', gap: 12, marginTop: 14 }}>
-              {[['instagram','https://www.instagram.com'],['facebook','https://www.facebook.com'],['youtube','https://www.youtube.com']].map(([s,url]) => (
-                <a key={s} href={url} target="_blank" rel="noreferrer" aria-label={s} style={{
-                  width: 38, height: 38, borderRadius: '50%', display: 'flex', alignItems: 'center',
-                  justifyContent: 'center', background: 'rgba(248,236,220,0.12)', color: 'var(--cream)', fontSize: 16,
-                  textDecoration: 'none',
-                }}><i className={'bi bi-'+s} /></a>
-              ))}
+
+          <div className={styles.cols}>
+            <div>
+              <h2 className={styles.colHead}>Pillaai ETS</h2>
+              <ul className={styles.links}>
+                <li>{SITE.city}, Puglia</li>
+                <li>
+                  <a href={`mailto:${SITE.email}`} className={styles.iconLink}>
+                    <Icon name="mail" size={18} />
+                    {SITE.email}
+                  </a>
+                </li>
+                {social.map((s) => (
+                  <li key={s.name}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className={styles.iconLink}>
+                      <Icon name={s.name} size={18} />
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <nav aria-label="Pagina">
+              <h2 className={styles.colHead}>Nella pagina</h2>
+              <ul className={styles.links}>
+                {NAV.map(([id, label]) => (
+                  <li key={id}>
+                    <a href={`#${id}`}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <h2 className={styles.colHead}>Con il sostegno di</h2>
+              <ul className={styles.partners}>
+                {PARTNERS.map((p) => (
+                  <li key={p.name}>
+                    <Image src={p.logo} alt={p.name} width={p.width} height={p.height} sizes="160px" />
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'rgba(248,236,220,0.6)', margin: '24px 0 0', textAlign: 'center' }}>
-          © 2026 PILLAAI — Energia creAttiva. Progetto realizzato con passione.
-        </p>
+
+        <div className={styles.bottom}>
+          <p>© {new Date().getFullYear()} Pillaai ETS</p>
+          <p>
+            Identità visiva e sito:{' '}
+            <a href="https://www.oraspot.it/portfolio/pillaai/" target="_blank" rel="noopener noreferrer" className="link">
+              Oraspot creative factory
+            </a>
+            . Foto: Oraspot e Debora Mele.
+          </p>
+        </div>
       </div>
     </footer>
   );

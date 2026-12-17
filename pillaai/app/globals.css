@@ -1,232 +1,152 @@
-/* ============================================================
-   PILLAAI Design System — global stylesheet
-   Brand tokens (colour, typography, spacing, effects) + base
-   styles. Ported 1:1 from the PILLAAI Design System project.
-   ============================================================ */
-
-/* ---- Webfonts ----------------------------------------------
-   Brand specifies Railla Sore (display) + Mesveda Slab (reading);
-   neither is freely licensed, so the closest free substitutes are
-   loaded from Google Fonts (see README):
-     Railla Sore  -> Zilla Slab
-     Mesveda Slab -> Bitter
-   Caveat reproduces the brush voice of the logotype.
-   ------------------------------------------------------------ */
-@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&display=swap');
+/* tastemaker build | 2026-12-17 | mood: warm (brand-locked) | palette: logo-extracted (#1d3f77 / #c81147), contrast matrix PASS (text 15.10:1 on pietra)
+   macrostructure: long-scroll-narrative | nav: bar-solid-wordmark | hero: fullbleed-photo-dictionary | footer: big-wordmark-night
+   arc: hook (pillaai!) > problem (il silenzio) > solution (il sole) > how (formati) > proof (stagione 2026, galleria, instagram) > close (partecipa)
+   critique: show 4, philosophy 4, hierarchy 4, specificity 5, restraint 4, variety 4 | color 4, mood 4, type 4, spatial 4, overall 4
+   Foto: Oraspot creative factory (stagione 2026); Debora Mele (home_1, gallery/3). */
 
 :root {
-  /* ---- Brand primaries ---- */
-  --red: #fb333d;          /* Pillaai Red — signature, sunburst mark, energy */
-  --blue: #004fc0;         /* Pillaai Blue — wordmark, trust, structure */
+  /* ---- Colori del brand (estratti dal logo) ---- */
+  --notte: #1d3f77;        /* blu del wordmark */
+  --notte-900: #142c55;    /* notte profonda: footer, sezione Sole */
+  --rosso: #c81147;        /* rosso dei puntini e delle i */
+  --rosso-700: #a10d39;
+  --lanterna: #f2cf63;     /* giallo delle lampadine: SOLO su blu notte */
 
-  /* ---- Accent palette ---- */
-  --plum: #5c113c;         /* deep wine — headlines on light, gravitas */
-  --orange: #f28743;       /* warm orange */
-  --lime: #c6e28b;         /* soft yellow-green */
-  --yellow: #e8e139;       /* bright chartreuse */
-  --pink: #f891d8;         /* playful pink */
-  --sky: #6bafd2;          /* calm sky blue */
+  /* ---- Neutri ---- */
+  --pietra: #f4ede1;       /* pietra leccese: sfondo chiaro */
+  --carta: #ffffff;
+  --inchiostro: #17191f;
+  --grigio: #5b5a55;       /* testo secondario su pietra (5.9:1) */
+  --filo: #d9cfbd;         /* filetti, solo decorativi */
+  --nebbia: #c9d3e6;       /* testo secondario su notte (6.9:1) */
 
-  /* ---- Neutrals ---- */
-  --ink: #131200;          /* near-black olive — primary text */
-  --cream: #f8ecdc;        /* warm paper — alternate surface */
-  --white: #ffffff;
+  /* Coppie ammesse (vedi .tastemaker/style-lock.md):
+     testo: inchiostro su pietra/carta, notte su pietra/carta, carta su notte/rosso,
+            lanterna e nebbia su notte/notte-900, rosso su pietra/carta.
+     vietato: rosso su notte (2.4:1), inchiostro su notte. */
 
-  --gray-900: #1c1b16;
-  --gray-700: #46453d;
-  --gray-500: #76746a;
-  --gray-300: #c9c7bd;
-  --gray-200: #e4e2d8;
-  --gray-100: #f1efe7;
+  /* ---- Caratteri ---- */
+  --font-serif: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-instrument), system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* ---- Tint / shade steps for primaries (derived) ---- */
-  --red-700: #c81f2c;
-  --red-100: #ffe1e3;
-  --blue-700: #003a90;
-  --blue-100: #d9e6fa;
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.05rem);
+  --step-3: clamp(2rem, 1.6rem + 1.8vw, 3.1rem);
+  --step-4: clamp(2.6rem, 1.9rem + 3.2vw, 4.6rem);
+  --step-5: clamp(3.4rem, 2.2rem + 5.6vw, 7.2rem);
 
-  /* ---- Semantic surfaces ---- */
-  --surface-page: #ffffff;
-  --surface-cream: #f8ecdc;
-  --surface-ink: #131200;
-  --surface-card: #ffffff;
-  --surface-muted: #f1efe7;
+  /* ---- Spazi (scala da 4px) ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --section: clamp(5rem, 3rem + 8vw, 9.5rem);
+  --section-tight: clamp(4rem, 2.5rem + 5vw, 6.5rem);
 
-  /* ---- Semantic text ---- */
-  --text-strong: #131200;
-  --text-body: #2c2b22;
-  --text-muted: #76746a;
-  --text-on-dark: #f8ecdc;
-  --text-heading: #5c113c;
-  --text-eyebrow: #fb333d;
+  --wrap: 1240px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --radius: 3px;
 
-  /* ---- Semantic accents ---- */
-  --accent-primary: #fb333d;
-  --accent-secondary: #004fc0;
-  --link: #004fc0;
-  --link-hover: #003a90;
-  --focus-ring: #004fc0;
-
-  /* ---- Borders / lines ---- */
-  --border-subtle: #e4e2d8;
-  --border-strong: #131200;
-  --divider: #e4e2d8;
-
-  /* ---- Families ---- */
-  --font-display: 'Zilla Slab', 'Bitter', Georgia, serif;
-  --font-body: 'Bitter', Georgia, 'Times New Roman', serif;
-  --font-script: 'Caveat', 'Segoe Script', cursive;
-  --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
-
-  /* ---- Weights ---- */
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
-
-  /* ---- Type scale (1.250 major-third, 16px base) ---- */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-md: 1.125rem;
-  --text-lg: 1.375rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.25rem;
-  --text-3xl: 3rem;
-  --text-4xl: 4rem;
-  --text-5xl: 5.5rem;
-
-  /* ---- Line heights ---- */
-  --leading-tight: 1.05;
-  --leading-snug: 1.2;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.7;
-
-  /* ---- Letter spacing ---- */
-  --tracking-eyebrow: 0.18em;
-  --tracking-tight: -0.01em;
-  --tracking-normal: 0;
-
-  /* ---- Spacing (8px rhythm) ---- */
-  --space-0: 0;
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
-  --space-10: 8rem;
-
-  /* ---- Section rhythm ---- */
-  --section-y: 7.5rem;        /* 120 */
-  --section-y-sm: 5.9375rem;  /* 95 */
-
-  /* ---- Container ---- */
-  --container-max: 1140px;
-  --container-pad: 1.5rem;
-  --content-measure: 64ch;
-
-  /* ---- Corner radii ---- */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
-  --radius-xl: 36px;
-  --radius-pill: 999px;
-
-  /* ---- Shadows (warm-grey, soft, low spread) ---- */
-  --shadow-xs: 0 1px 2px rgba(19, 18, 0, 0.06);
-  --shadow-sm: 0 2px 8px rgba(19, 18, 0, 0.08);
-  --shadow-md: 0 10px 30px rgba(19, 18, 0, 0.10);
-  --shadow-lg: 0 22px 60px rgba(19, 18, 0, 0.16);
-  --shadow-focus: 0 0 0 3px rgba(0, 79, 192, 0.35);
-
-  /* ---- Motion ---- */
+  /* ---- Movimento ---- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 140ms;
-  --dur-base: 240ms;
-  --dur-slow: 600ms;
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-reveal: 450ms;
 
-  /* ---- Protection overlay for text over photography ---- */
-  --photo-scrim: linear-gradient(to top, rgba(19,18,0,0.72) 0%, rgba(19,18,0,0.15) 55%, rgba(19,18,0,0) 100%);
+  --header-h: 68px;
 }
 
 /* ---- Base ---- */
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: var(--font-body);
-  color: var(--text-body);
-  background: var(--white);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--inchiostro);
+  background: var(--pietra);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
-img { max-width: 100%; }
+img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+section[id] { scroll-margin-top: calc(var(--header-h) - 1px); }
 
-::selection { background: var(--red); color: #fff; }
+::selection { background: var(--rosso); color: var(--carta); }
 
-/* ---- Brand sunburst halo (modern aurora behind the hero mark) ---- */
-@keyframes paHalo {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50%      { transform: scale(1.08); opacity: 1; }
+:focus-visible {
+  outline: 2px solid var(--rosso);
+  outline-offset: 3px;
 }
-.pa-halo { animation: paHalo 9s var(--ease-in-out) infinite; }
+.on-night :focus-visible { outline-color: var(--lanterna); }
 
-/* ---- Slow drift for decorative accent blobs ---- */
-@keyframes paDrift {
-  0%, 100% { transform: translate(0, 0); }
-  50%      { transform: translate(18px, -22px); }
+/* ---- Utilità ---- */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
-.pa-drift { animation: paDrift 14s var(--ease-in-out) infinite; }
 
-/* ---- Gallery cell: caption + zoom on hover ---- */
-.pa-gallery-cell { position: relative; transition: transform var(--dur-base) var(--ease-out); }
-.pa-gallery-cell::after {
-  content: ''; position: absolute; inset: 0; border-radius: inherit;
-  background: var(--photo-scrim); opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
+.serif {
+  font-family: var(--font-serif);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  font-optical-sizing: auto;
 }
-.pa-gallery-cell:hover { transform: translateY(-4px); }
-.pa-gallery-cell:hover::after { opacity: 0.55; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: var(--s-4); top: -100px; z-index: 100;
+  background: var(--carta); color: var(--notte); padding: var(--s-3) var(--s-4);
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: var(--s-4); }
+
+/* Collegamento testuale con sottolineatura che si accende */
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: currentColor;
+  transition: text-decoration-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { color: var(--rosso); }
+  .on-night .link:hover { color: var(--lanterna); }
+}
+
+/* ---- Comparsa allo scroll (vedi components/ui/Reveal.jsx) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pa-bounce, .pa-halo, .pa-drift { animation: none !important; }
-}
-
-/* ---- Event card (Eventi 2026 calendar) ---- */
-.pa-event-card {
-  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
-}
-.pa-event-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-
-/* ---- Nav underline ---- */
-.pa-navlink::after {
-  content: ''; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0;
-  background: var(--red); transition: width var(--dur-base) var(--ease-out);
-}
-.pa-navlink:hover::after { width: 100%; }
-
-/* ---- Hero chevron bounce ---- */
-@keyframes paBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-.pa-bounce { animation: paBounce 1.8s var(--ease-in-out) infinite; display: inline-block; }
-
-/* ---- Responsive ---- */
-@media (max-width: 860px) {
-  .pa-desktop-nav { display: none !important; }
-  .pa-burger { display: flex !important; }
-  .pa-about-grid, .pa-contact-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
-  .pa-about-inset { position: static !important; width: 60% !important; margin: -40px 0 0 auto !important; display: block; }
-  .pa-event-side { width: 100% !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; text-align: left !important; }
-  .pa-footer-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
-  .pa-partner-grid { grid-template-columns: 1fr !important; }
-  .pa-gallery-grid { grid-template-columns: repeat(2, 1fr) !important; grid-auto-rows: 130px !important; }
-  .pa-gallery-cell { grid-column: span 1 !important; grid-row: span 1 !important; }
-  .pa-gallery-cell:first-child { grid-column: span 2 !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }
