@@ -54,7 +54,17 @@ export function Selezione() {
               </div>
               <div>
                 <dt>Di</dt>
-                <dd>Pillaai ETS, con l&apos;identità visiva e la comunicazione di Oraspot creative factory</dd>
+                <dd>
+                  Pillaai ETS,{' '}
+                  <a
+                    href="https://www.oraspot.it/portfolio/pillaai/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link"
+                  >
+                    Oraspot Creative Factory
+                  </a>
+                </dd>
               </div>
             </dl>
           </Reveal>
