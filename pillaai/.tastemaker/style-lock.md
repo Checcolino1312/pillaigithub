@@ -37,7 +37,7 @@ Aesthetic mode: nessuno.
 ## Forme e spazi
 - Raggio 3px ovunque. Niente ombre sulle card. Filetti sottili come separatori.
 - Scala spazi da 4px (--s-1..--s-9); sezioni clamp(5rem..9.5rem), sezioni "tight" clamp(4rem..6.5rem).
-- Motivo ricorrente: la diagonale rossa (sezione Silenzio). Unico elemento grafico: il sole SVG.
+- Nessuna linea diagonale accanto alle foto: ha senso solo con foto tagliate in diagonale (rifiutata dall'utente il 2026-12-17). Unico elemento grafico: il sole SVG.
 
 ## Movimento
 - Reveal: opacità + 12px, 450ms, ease-out, una volta. Hero: foto 1.05->1 (1.4s) e righe sfalsate al caricamento.

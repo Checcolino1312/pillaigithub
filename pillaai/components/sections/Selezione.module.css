@@ -12,18 +12,8 @@
   align-items: center;
 }
 
-/* il logo ADI su una targa bianca, come un'affissione: il marchio resta nei suoi colori */
+/* il logo ADI su una targa bianca: il marchio resta nei suoi colori */
 .plateWrap { position: relative; justify-self: center; width: min(100%, 420px); }
-.plateWrap::before {
-  content: '';
-  position: absolute;
-  top: -10%;
-  bottom: -10%;
-  right: -22px;
-  width: 2px;
-  background: var(--lanterna);
-  transform: rotate(8deg);
-}
 .plate {
   display: block;
   padding: clamp(1.75rem, 1rem + 3vw, 3rem);

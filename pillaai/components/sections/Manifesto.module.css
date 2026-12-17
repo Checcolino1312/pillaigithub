@@ -60,18 +60,6 @@
   font-size: var(--step--1);
   color: var(--grigio);
 }
-/* la diagonale rossa del materiale Pillaai */
-.photo::before {
-  content: '';
-  position: absolute;
-  top: -6%;
-  bottom: 4%;
-  left: -14px;
-  width: 2px;
-  background: var(--rosso);
-  transform: rotate(8deg);
-  transform-origin: top;
-}
 
 /* ---------- Il sole ---------- */
 .sole {
@@ -122,7 +110,6 @@
 
 @media (max-width: 900px) {
   .silenzioGrid, .soleGrid { grid-template-columns: 1fr; }
-  .photo::before { display: none; }
   .photo img { aspect-ratio: 4 / 3; }
   .sunWrap { max-width: 300px; }
 }
