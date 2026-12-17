@@ -5,6 +5,7 @@ import { SITE } from '@/lib/site';
 import styles from './Instagram.module.css';
 
 // Ultimi post dal profilo Instagram (Behold.so, vedi lib/instagram.js).
+// Le copertine arrivano già ridimensionate da Behold: niente doppia ottimizzazione (unoptimized).
 // Senza feed configurato mostra solo il link al profilo; senza profilo, nulla.
 export async function Instagram() {
   const posts = await getInstagramPosts();
@@ -49,7 +50,7 @@ export async function Instagram() {
                     width={p.image.width}
                     height={p.image.height}
                     sizes="(max-width: 700px) 78vw, 33vw"
-                    quality={90}
+                    unoptimized
                   />
                   {p.isVideo && (
                     <span className={styles.reel}>

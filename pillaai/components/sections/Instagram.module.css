@@ -54,13 +54,15 @@
   position: relative;
   display: block;
   overflow: hidden;
+  aspect-ratio: 4 / 5; /* il taglio della griglia di Instagram: tutte le copertine alla stessa altezza */
   border-radius: var(--radius);
   background: var(--filo);
 }
 .cover img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  max-height: 520px;
+  height: 100%;
   object-fit: cover;
   transition: transform 300ms var(--ease-out);
 }
