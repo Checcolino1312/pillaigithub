@@ -35,6 +35,17 @@ compare "La stagione 2027 è in preparazione". Gli eventi 2026 restano come arch
 **Social.** In `lib/site.js` ci sono i profili Instagram (@pillaai_ets) e Facebook. Se un campo è `null`,
 il suo link non compare.
 
+## SEO, anteprime dei link e AI
+
+- **Titolo, descrizione, testi dell'anteprima e dati strutturati** (organizzazione, sito, eventi): `lib/seo.js`.
+  Gli eventi nei dati strutturati e in `/llms.txt` si prendono da soli da `lib/eventi.js`.
+- **Immagine di anteprima** (WhatsApp, Facebook, X, LinkedIn): `public/img/og-pillaai.jpg`, 1200x630 e
+  sotto i 300 KB, perché WhatsApp non mostra immagini troppo pesanti.
+- **File generati da Next:** `/robots.txt` (aperto anche ai crawler delle AI), `/sitemap.xml`,
+  `/manifest.webmanifest`, `/llms.txt` (presentazione in testo semplice per ChatGPT, Claude, Perplexity).
+- **Dopo un deploy** si controlla l'anteprima con il Facebook Sharing Debugger
+  (developers.facebook.com/tools/debug, "Scrape again" per aggiornare la cache).
+
 ## Feed Instagram (Behold.so)
 
 Gli ultimi post Instagram arrivano da [Behold.so](https://behold.so), lo stesso sistema dei siti

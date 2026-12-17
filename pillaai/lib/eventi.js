@@ -62,7 +62,7 @@ export const EVENTI = [
     ora: '21:00',
     luogo: 'Via Roma',
     organizzatore: 'Pillaai ETS',
-    formato: 'botteghe',
+    formato: 'strada',
   },
   {
     id: '2026-08-22-tutta',

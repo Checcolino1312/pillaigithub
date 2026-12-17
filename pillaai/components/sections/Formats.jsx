@@ -13,7 +13,7 @@ const FORMATI = [
     adi: true,
     testo: [
       'Per l’estate, artigiani, creativi e commercianti aprono i locali sfitti di Via Roma come botteghe temporanee. Le vetrine si riaccendono e la strada torna a essere un posto dove fermarsi.',
-      'Intorno alle botteghe: cura del verde, musica, degustazioni e un grande aperitivo in strada.',
+      'Intorno alle botteghe: cura del verde, musica e degustazioni.',
     ],
   },
   {
@@ -34,6 +34,7 @@ const FORMATI = [
     foto: PHOTOS.festa,
     testo: [
       'Una tavolata lunga quanto un vicolo, Via Roma che balla fino a tardi, le auto d’epoca sulla Scalinata Astore. Occasioni semplici per ritrovarsi fuori casa, tra vicini e con chi arriva da fuori.',
+      'Ahperò è il grande aperitivo in strada di Botteghe Aperte: una sera d’agosto in Via Roma, con i DJ set. Nel 2026 è arrivato alla seconda edizione.',
     ],
   },
 ];
