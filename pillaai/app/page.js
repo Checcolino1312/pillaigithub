@@ -2,6 +2,7 @@ import { Header } from '@/components/sections/Header';
 import { Hero } from '@/components/sections/Hero';
 import { Manifesto } from '@/components/sections/Manifesto';
 import { Formats } from '@/components/sections/Formats';
+import { Selezione } from '@/components/sections/Selezione';
 import { Stagione } from '@/components/sections/Stagione';
 import { Gallery } from '@/components/sections/Gallery';
 import { Instagram } from '@/components/sections/Instagram';
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero />
         <Manifesto />
         <Formats />
+        <Selezione />
         <Stagione />
         <Gallery />
         <Instagram />

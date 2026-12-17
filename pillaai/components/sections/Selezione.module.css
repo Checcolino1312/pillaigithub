@@ -1,0 +1,85 @@
+.section {
+  background: var(--notte);
+  color: var(--carta);
+  padding-block: var(--section);
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 1rem + 6vw, 7rem);
+  align-items: center;
+}
+
+/* il logo ADI su una targa bianca, come un'affissione: il marchio resta nei suoi colori */
+.plateWrap { position: relative; justify-self: center; width: min(100%, 420px); }
+.plateWrap::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  right: -22px;
+  width: 2px;
+  background: var(--lanterna);
+  transform: rotate(8deg);
+}
+.plate {
+  display: block;
+  padding: clamp(1.75rem, 1rem + 3vw, 3rem);
+  background: var(--carta);
+  border-radius: var(--radius);
+  transition: transform var(--dur) var(--ease-out);
+}
+.plate img { width: 100%; height: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .plate:hover { transform: translateY(-3px); }
+}
+
+.label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lanterna);
+}
+.title {
+  margin-top: var(--s-3);
+  font-size: var(--step-4);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.lead {
+  margin-top: var(--s-5);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 36rem;
+}
+.lead em { font-family: var(--font-serif); font-style: italic; color: var(--lanterna); }
+
+.text { margin-top: var(--s-4); color: var(--nebbia); max-width: 36rem; }
+.text:first-child { margin-top: var(--s-6); }
+
+.facts {
+  margin: var(--s-7) 0 0;
+  border-top: 1px solid rgba(201, 211, 230, 0.3);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--s-4);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid rgba(201, 211, 230, 0.3);
+  font-size: var(--step--1);
+}
+.facts dt { color: var(--nebbia); }
+.facts dd { margin: 0; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .plateWrap { width: min(80%, 340px); justify-self: start; }
+}
+@media (max-width: 480px) {
+  .facts > div { grid-template-columns: 1fr; gap: var(--s-1); }
+}

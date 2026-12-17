@@ -11,6 +11,16 @@ export const SITE = {
   facebook: 'https://www.facebook.com/profile.php?id=61574146438601',
 };
 
+// Selezione ADI Design Index 2026 (fonte: Oraspot, portfolio Pillaai).
+// L'ADI Design Index è la preselezione annuale del Premio Compasso d'Oro ADI.
+export const ADI = {
+  anno: 2026,
+  progetto: 'Botteghe Aperte, Oria Pop Up Shops',
+  categoria: 'Design per il sociale',
+  logo: { src: '/img/adi/adi-design-index.png', w: 635, h: 362, alt: "ADI Design Index, Selezione Compasso d'Oro" },
+  url: 'https://www.adi-design.org/',
+};
+
 export const PARTNERS = [
   { name: 'Era Invest Italia', logo: '/img/erainvest.png', width: 2116, height: 388 },
   { name: "Ca' Nanà", logo: '/img/canana.png', width: 4500, height: 1104 },

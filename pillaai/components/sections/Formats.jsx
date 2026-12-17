@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
-import { PHOTOS } from '@/lib/site';
+import { ADI, PHOTOS } from '@/lib/site';
 import { eventiPerFormato, formatData } from '@/lib/eventi';
 import styles from './Formats.module.css';
 
@@ -10,6 +10,7 @@ const FORMATI = [
     nome: 'Botteghe Aperte',
     sotto: 'Oria Pop Up Shops',
     foto: PHOTOS.vetrina,
+    adi: true,
     testo: [
       'Per l’estate, artigiani, creativi e commercianti aprono i locali sfitti di Via Roma come botteghe temporanee. Le vetrine si riaccendono e la strada torna a essere un posto dove fermarsi.',
       'Intorno alle botteghe: cura del verde, musica, degustazioni e un grande aperitivo in strada.',
@@ -80,6 +81,18 @@ export function Formats() {
 
                   {f.logo && (
                     <Image src={f.logo.src} alt={f.logo.alt} width={f.logo.w} height={f.logo.h} className={styles.logo} sizes="180px" />
+                  )}
+
+                  {f.adi && (
+                    <a href="#selezione" className={styles.adi}>
+                      <span className={styles.adiPlate}>
+                        <Image src={ADI.logo.src} alt={ADI.logo.alt} width={ADI.logo.w} height={ADI.logo.h} sizes="96px" />
+                      </span>
+                      <span>
+                        Selezione ADI Design Index {ADI.anno}
+                        <span className={styles.adiCat}>{ADI.categoria}</span>
+                      </span>
+                    </a>
                   )}
 
                   {eventi.length > 0 && (

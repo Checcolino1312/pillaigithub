@@ -25,7 +25,7 @@ npm run start    # serve la build
 | Cosa | File |
 |---|---|
 | Eventi (prossimi e archivio) | `lib/eventi.js` |
-| Email, Instagram, Facebook, partner, foto e didascalie | `lib/site.js` |
+| Email, Instagram, Facebook, partner, foto e didascalie, selezione ADI | `lib/site.js` |
 | Testi delle sezioni | `components/sections/*.jsx` |
 
 **Eventi.** Si aggiunge un oggetto all'array `EVENTI` in `lib/eventi.js`. La pagina decide da sola
@@ -63,7 +63,7 @@ app/
   page.js          # composizione della pagina (componente server)
   globals.css      # token: colori del logo, tipografia, spazi, movimento
 components/
-  sections/        # Header, Hero, Manifesto, Formats, Stagione, Gallery, Instagram, Partecipa, Footer
+  sections/        # Header, Hero, Manifesto, Formats, Selezione (ADI), Stagione, Gallery, Instagram, Partecipa, Footer
   ui/              # Button, Reveal, Icon, SunMark
 lib/               # eventi.js, site.js, instagram.js
 public/img/        # logo, foto (stagione-2026/ = foto Oraspot)

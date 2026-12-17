@@ -1,5 +1,5 @@
 import { Fraunces, Instrument_Sans } from 'next/font/google';
-import { SITE } from '@/lib/site';
+import { ADI, SITE } from '@/lib/site';
 import './globals.css';
 
 const fraunces = Fraunces({
@@ -54,6 +54,7 @@ const jsonLd = {
   logo: `${SITE.url}/img/android-chrome-512x512.png`,
   address: { '@type': 'PostalAddress', addressLocality: 'Oria', addressRegion: 'BR', addressCountry: 'IT' },
   sameAs: [SITE.instagram?.url, SITE.facebook].filter(Boolean),
+  award: `ADI Design Index ${ADI.anno}, categoria ${ADI.categoria} (${ADI.progetto})`,
 };
 
 export default function RootLayout({ children }) {

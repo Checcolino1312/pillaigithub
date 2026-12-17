@@ -72,3 +72,14 @@
   .cols { grid-template-columns: 1fr 1fr; }
   .cols > :last-child { grid-column: 1 / -1; }
 }
+
+/* targa ADI: il marchio resta nei suoi colori, su fondo bianco */
+.adi {
+  display: block;
+  width: 132px;
+  margin-top: var(--s-6);
+  padding: var(--s-2) var(--s-3);
+  background: var(--carta);
+  border-radius: var(--radius);
+}
+.adi img { width: 100%; height: auto; }

@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import { Icon } from '@/components/ui/Icon';
-import { PARTNERS, SITE } from '@/lib/site';
+import { ADI, PARTNERS, SITE } from '@/lib/site';
 import styles from './Footer.module.css';
 
 const NAV = [
   ['chi-siamo', 'Chi siamo'],
   ['cosa-facciamo', 'Cosa facciamo'],
+  ['selezione', 'ADI Design Index'],
   ['stagione', 'Stagione'],
   ['galleria', 'Galleria'],
   ['partecipa', 'Partecipa'],
@@ -24,6 +25,10 @@ export function Footer() {
           <div className={styles.brand}>
             <Image src="/img/pill.png" alt="Pillaai" width={2465} height={2124} sizes="220px" className={styles.logo} />
             <p className={`serif ${styles.motto}`}>energia creAttiva</p>
+            <a href="#selezione" className={styles.adi}>
+              <Image src={ADI.logo.src} alt={ADI.logo.alt} width={ADI.logo.w} height={ADI.logo.h} sizes="140px" />
+              <span className="sr-only">: Botteghe Aperte, {ADI.categoria}, {ADI.anno}</span>
+            </a>
           </div>
 
           <div className={styles.cols}>
