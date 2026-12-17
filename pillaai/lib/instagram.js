@@ -42,16 +42,35 @@ export function mappaPostBehold(data) {
     .slice(0, MAX_POSTS);
 }
 
+/**
+ * Accetta sia l'ID ("895BD46QUvJffHo9qSS7") sia l'indirizzo completo del feed
+ * ("https://feeds.behold.so/895BD46QUvJffHo9qSS7"), con spazi o virgolette di troppo.
+ */
+export function idFeedBehold(valore) {
+  const pulito = String(valore || '').trim().replace(/^["']|["']$/g, '').trim();
+  if (!pulito) return '';
+  return pulito.replace(/^https?:\/\/feeds\.behold\.so\//i, '').split(/[/?#]/)[0];
+}
+
 export async function getInstagramPosts() {
-  const feedId = process.env.BEHOLD_FEED_ID;
-  if (!feedId) return [];
+  const feedId = idFeedBehold(process.env.BEHOLD_FEED_ID);
+  if (!feedId) {
+    console.warn('[instagram] BEHOLD_FEED_ID non impostata: mostro solo il link al profilo.');
+    return [];
+  }
   try {
     const res = await fetch(`https://feeds.behold.so/${encodeURIComponent(feedId)}`, {
       next: { revalidate: 3600 },
     });
-    if (!res.ok) return [];
-    return mappaPostBehold(await res.json());
-  } catch {
+    if (!res.ok) {
+      console.warn(`[instagram] Behold ha risposto ${res.status} per il feed ${feedId}.`);
+      return [];
+    }
+    const posts = mappaPostBehold(await res.json());
+    if (!posts.length) console.warn(`[instagram] Il feed ${feedId} non contiene post utilizzabili.`);
+    return posts;
+  } catch (err) {
+    console.warn(`[instagram] Feed Behold non raggiungibile: ${err?.message || err}`);
     return [];
   }
 }
